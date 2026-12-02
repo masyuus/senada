@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Metadata halaman dan berkas yang menjalankan tampilan interaktif. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Prototipe multimedia interaktif Jelajah Budaya Sleman.">
+  <title>Seni Budaya Sleman Sembada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Pustaka Supabase dipakai untuk mengambil data kelompok kesenian; main.js mengatur interaksi halaman. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"> </script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <div class="scroll-stages" aria-hidden="true">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <!-- Adegan pembuka dan peta publik berada dalam satu kanvas yang dianimasikan. -->
+  <!-- Wadah adegan utama yang layer-nya dianimasikan saat halaman di-scroll. -->
+  <main class="parallax-container" id="parallaxContainer" 
+        aria-label="Pembuka Jelajah Budaya Sleman">
+    <!-- Ilustrasi dekoratif; data-depth mengatur kecepatan gerak relatif tiap layer. -->
+    <!-- Layer 1: Langit -->
+    <div class="layer" data-depth="0.1" aria-hidden="true">
+      <img class="img-bg" src="assets/langit.svg" alt="">
+    </div>
+
+    <!-- Layer 2: Gunung Merapi -->
+    <div class="layer" data-depth="0.4" aria-hidden="true">
+      <img class="img-merapi" id="merapi" src="assets/GnMerapi.svg" alt="Gunung Merapi">
+    </div>
+
+    <!-- Layer 3: jathilan -->
+    <div class="layer" data-depth="0.4" aria-hidden="true">
+      <img class="img-jathilan" id="jathilan" src="assets/jathilan.svg" alt="Ilustrasi jathilan">
+    </div>
+
+    <!-- Layer 4: Logo -->
+    <div class="layer" data-depth="0.8" aria-hidden="true">
+      <img class="img-logo" id="logo" src="assets/logo.svg" alt="Logo Jelajah Budaya Sleman">
+    </div>
+
+    <!-- Layer 5: Panel informasi -->
+    <section class="panel-gulungan" id="panel" aria-labelledby="panelTitle">
+      <div class="panel-content" id="panelContent">
+        <h1 id="panelTitle">Seni Budaya Sleman Sembada</h1>
+        <p>
+          Selamat datang di SENADA! Jelajahi kekayaan seni dan budaya Kabupaten Sleman yang terus hidup dan dilestarikan dari generasi ke generasi. Mulai dari seni musik dan alat musik tradisional, seni teater, hingga berbagai ragam seni tari, setiap kesenian memiliki keunikan, cerita, dan nilai budaya tersendiri. Mari mengenal, mengeksplorasi, dan bersama-sama menjaga keberagaman kesenian Sleman agar tetap lestari.
+        </p>
+      </div>
+    </section>
+
+    <!-- Indikator gulir untuk memandu pengunjung pertama kali -->
+    <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+      <span class="scroll-text">Gulir ke bawah untuk jelajahi peta</span>
+      <div class="scroll-icon">
+        <span class="scroll-wheel"></span>
+      </div>
+    </div>
+
+    <!-- main.js memuat SVG peta dan menjadikan setiap kapanewon dapat dipilih. -->
+    <div class="layer map-layer" data-depth="0.2">
+      <div class="panel-peta" id="panelPeta" aria-hidden="true"></div>
+      <div
+        class="img-peta"
+        id="peta"
+        role="group"
+        aria-label="Peta interaktif Kabupaten Sleman. Pilih kapanewon untuk melihat informasi."
+      ></div>
+    </div>
+
+    <div id="karakterPeta" class="karakter-peta" aria-hidden="true">
+      <img src="assets/images/Karakter.svg" alt="" decoding="async">
+    </div>
+
+    <footer id="kreditPeta" class="kredit-peta" aria-label="Kredit SENADA" inert>
+      <span id="kreditNotice" class="kredit-notice" hidden>SENADA <span aria-hidden="true">↓</span></span>
+      <div id="kreditDetails" class="kredit-details" hidden>
+        <p>
+          <span class="kredit-judul">SENADA</span>
+          <span class="kredit-subjudul">Seni dan Budaya Sleman Sembada</span>
+          <span class="kredit-kabupaten">Kabupaten Sleman</span>
+        </p>
+        <p>
+          <span class="kredit-partner-label">Partnership:</span>
+          <span class="kredit-partner-list">
+            <a href="https://www.instagram.com/slemanberbudaya?utm_source=ig_web_button_share_sheet&amp;fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Dinas Kebudayaan Sleman</a>
+            · <a href="https://www.instagram.com/mi.amikom/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">D3 Manajemen Informatika</a>
+            · <a href="https://www.instagram.com/yus.rofii?utm_source=ig_web_button_share_sheet&amp;fqnt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Pengembang 1</a>
+            · <a href="https://www.instagram.com/lunamiira_?utm_source=ig_web_button_share_sheet&amp;hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Pengembang 2</a>
+            · <a href="https://www.instagram.com/elsrjngptr?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Pengembang 3</a>
+          </span>
+        </p>
+        <p>
+          <span class="kredit-copyright">2026 SENADA - Kabupaten Sleman</span>
+          <span aria-hidden="true"> · </span>
+          <span class="kredit-nim">24.02.1128 | 24.02.1112 | 24.02.1162</span>
+        </p>
+        <p class="kredit-tagline">Jelajahi kekayaan seni dan budaya Kabupaten Sleman</p>
+      </div>
+    </footer>
+
+    <section id="pencarianPetaKelompok" class="pencarian-peta-kelompok" aria-label="Cari kelompok kesenian di seluruh Kapanewon" inert>
+      <label for="cariPetaKelompok">Cari kelompok kesenian</label>
+      <input
+        id="cariPetaKelompok"
+        type="search"
+        placeholder="Nama, jenis, alamat, atau Kapanewon"
+        autocomplete="off"
+      >
+      <p id="statusPencarianPeta" class="status-pencarian-peta" role="status" aria-live="polite">
+      </p>
+      <div id="hasilPencarianPeta" class="hasil-pencarian-peta"></div>
+    </section>
+
+    <!-- Popup ini menampilkan informasi wilayah dan daftar kelompok kesenian yang dipilih. -->
+    <div class="popup-kapanewon" id="popupKapanewon">
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <button class="popup-tutup" id="tutupPopup" aria-label="Tutup popup"> &times;
+      </button>
+
+      <p class="popup-label">SENI BUDAYA SLEMAN SEMBADA</p>
+
+      <div class="popup-gambar">
+        <img
+          id="popupGambar"
+          src="assets/images/budaya-default.jpg"
+          alt="Ilustrasi budaya Sleman"
+        />
+      </div>
+
+      <h2 id="popupJudul">Nama Kapanewon</h2>
+      <p id="deskripsiPopup">
+        Jelajahi seni, kelompok kesenian, dan kekayaan budaya di Kapanewon ini. Temukan warisan budaya yang memukau dan nikmati pengalaman yang tak terlupakan.
+      </p>
+      <p id="jumlahKelompokKesenian" class="jumlah-kelompok-kesenian">
+        memuat jumlah kelompok kesenian...
+      </p>
+
+      <button class="btn-kelompok-kesenian" id="lihatKelompokKesenian">Lihat Kelompok Kesenian</button>
+
+      <div id="daftarKelompokKesenian" class="daftar-kelompok-kesenian" hidden>
+        <button
+          id="kembaliPopup"
+          class="btn-kembali"
+          type="button"
+          aria-label="Kembali ke informasi Kapanewon"
+          title="Kembali ke informasi Kapanewon"
+        >
+          ←
+        </button>
+
+        <div id="tampilanDaftarKelompokKesenian">
+          <h3>Daftar Kelompok Kesenian</h3>
+          <p id="judulKelompokKesenian"></p>
+          <div id="isiDaftarKelompokKesenian"></div>
+        </div>
+
+        <section id="detailKelompokKesenian" class="detail-kelompok-kesenian" aria-labelledby="detailNamaKelompokKesenian" hidden>
+          <button id="kembaliDaftarKelompokKesenian" class="btn-kembali" type="button">
+            ← Kembali ke daftar
+          </button>
+
+          <div class="konten-detail-kelompok-kesenian">
+            <h3 id="detailNamaKelompokKesenian"></h3>
+
+            <!-- Foto disembunyikan oleh JavaScript jika data kelompok kesenian tidak memiliki foto. -->
+            <div class="detail-gambar">
+              <img id="detailFotoKelompokKesenian" src="" alt="Dokumentasi kelompok kesenian">
+            </div>
+
+            <!-- Nilai di bawah diisi dari data kelompok kesenian yang dipilih. -->
+            <section class="informasi-detail-kelompok-kesenian">
+              <p id="detailJenisKesenian"></p>
+              <p id="detailDeskripsi"></p>
+              <p id="detailAlamat" hidden></p>
+              <p id="detailNomorWA" hidden></p>
+            </section>
+
+            <button id="bukaFullscreenDariDetail" class="btn-buka-fullscreen" type="button">
+              Lihat Profil Lengkap (Fullscreen) →
+            </button>
+
+            <a id="detailTombolWA"
+              class="btn-whatsapp"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer">
+              Hubungi via Whatsapp
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL FULLSCREEN PROFIL KELOMPOK KESENIAN -->
+  <section id="modalProfilFullscreen" class="modal-profil-fullscreen" hidden aria-modal="true" role="dialog" aria-labelledby="profilFullscreenNama">
+    <!-- Bilah Navigasi Atas Fullscreen -->
+    <header class="fullscreen-topbar">
+      <button id="tutupProfilFullscreen" class="btn-kembali-fullscreen" type="button">
+        ← Kembali ke Peta
+      </button>
+      <span class="label-topbar-fullscreen">PROFIL KELOMPOK KESENIAN</span>
+      <button id="bagikanProfilFullscreen" class="btn-bagikan-fullscreen" type="button" title="Salin tautan profil ini">
+        🔗 Bagikan
+      </button>
+    </header>
+
+    <div class="fullscreen-scroll-body">
+      <!-- Hero Banner & Identitas Utama -->
+      <div id="profilFullscreenHero" class="profil-hero-banner">
+        <div class="profil-hero-pattern" aria-hidden="true"></div>
+        <div class="profil-identitas-wrapper">
+          <div class="profil-foto-ring">
+            <img id="profilFullscreenFoto" src="" alt="Foto profil kelompok kesenian">
+          </div>
+          <div class="profil-identitas-teks">
+            <div class="profil-badges">
+              <span id="profilFullscreenJenis" class="badge-kategori">-</span>
+              <span id="profilFullscreenKapanewon" class="badge-kapanewon">-</span>
+            </div>
+            <h1 id="profilFullscreenNama">Nama Kelompok Kesenian</h1>
+            <p id="profilFullscreenAlamat" class="profil-alamat">📍 Alamat</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilah Aksi Media Sosial & Kontak Cepat -->
+      <div class="profil-social-bar" role="group" aria-label="Media Sosial dan Kontak">
+        <a id="profilFullscreenWA" class="btn-sosmed btn-sosmed-wa" href="#" target="_blank" rel="noopener noreferrer">
+          💬 WhatsApp
+        </a>
+        <a id="profilFullscreenIG" class="btn-sosmed btn-sosmed-ig" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          📸 Instagram
+        </a>
+        <a id="profilFullscreenYT" class="btn-sosmed btn-sosmed-yt" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          ▶️ YouTube
+        </a>
+        <a id="profilFullscreenTikTok" class="btn-sosmed btn-sosmed-tiktok" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          🎵 TikTok
+        </a>
+        <a id="profilFullscreenGMaps" class="btn-sosmed btn-sosmed-gmaps" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          📍 Google Maps
+        </a>
+      </div>
+
+      <!-- Grid Konten Berbasis Golden Ratio (61.8% Konten Utama : 38.2% Sidebar Info) -->
+      <div class="profil-grid-layout">
+        <!-- Kolom Konten Utama -->
+        <div class="profil-kolom-utama">
+          <!-- Deskripsi & Sejarah -->
+          <article class="kartu-profil-konten">
+            <h2>📜 Deskripsi & Sejarah</h2>
+            <p id="profilFullscreenDeskripsi" class="teks-deskripsi-fullscreen">Deskripsi belum tersedia.</p>
+          </article>
+
+          <!-- Video Dokumentasi YouTube -->
+          <article id="wrapVideoFullscreen" class="kartu-profil-konten" hidden>
+            <h2>🎬 Video Dokumentasi</h2>
+            <div class="video-container">
+              <iframe id="profilFullscreenVideo" src="" title="Video Dokumentasi YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </article>
+
+          <!-- Galeri Foto Dokumentasi -->
+          <article id="wrapGaleriFullscreen" class="kartu-profil-konten" hidden>
+            <h2>📸 Galeri Foto &amp; Video Dokumentasi</h2>
+            <div id="profilFullscreenGaleri" class="galeri-grid"></div>
+          </article>
+        </div>
+
+        <!-- Kolom Sidebar Info (Tarif, Jadwal, Narahubung) -->
+        <aside class="profil-kolom-sidebar">
+          <!-- Tarif & Paket Tanggapan -->
+          <div class="kartu-profil-konten kartu-tarif">
+            <h2>💰 Paket & Tarif Menanggap</h2>
+            <div id="profilFullscreenTarif" class="konten-tarif-teks">
+              Tarif dapat dinegosiasikan langsung dengan pihak kesenian.
+            </div>
+            <a id="profilFullscreenPesanTanggapan" class="btn-pesan-tanggapan" href="#" target="_blank" rel="noopener noreferrer">
+              Nanggap / Pesan Sekarang
+            </a>
+          </div>
+
+          <!-- Jadwal Latihan & Kegiatan -->
+          <div class="kartu-profil-konten kartu-jadwal">
+            <h2>⏰ Jadwal Latihan / Kegiatan</h2>
+            <p id="profilFullscreenJadwal" class="konten-jadwal-teks">Jadwal belum dicantumkan.</p>
+          </div>
+
+          <!-- Kontak Langsung -->
+          <div class="kartu-profil-konten kartu-narahubung">
+            <h2>📞 Narahubung Resmi</h2>
+            <p id="profilFullscreenKontakNo">-</p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="profil-fullscreen-footer">
+        <p>SENADA · Dinas Kebudayaan (Kundha Kabudayan) Kabupaten Sleman</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX PRATINJAU FOTO FULLSCREEN -->
+  <div id="lightboxModal" class="lightbox-modal" hidden role="dialog" aria-label="Pratinjau Foto">
+    <button id="tutupLightbox" class="lightbox-close" aria-label="Tutup pratinjau">&times;</button>
+    <img id="lightboxImg" src="" alt="Pratinjau Foto Dokumentasi">
+  </div>
+
+  <!-- Musik latar diputar atau dihentikan melalui tombol audio di bilah akses. -->
+  <audio id="backsound" loop preload="auto">
+    <source src="assets/audio/backsound.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Narasi diputar satu kali saat pengunjung memasuki fase kedua halaman. -->
+  <audio id="voiceOver" preload="auto">
+    <source src="assets/audio/VoiceOver.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="voiceOverP3" preload="auto">
+    <source src="assets/audio/VO1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Bilah akses tetap berisi identitas situs, tautan login, dan kontrol musik. -->
+  <div class="panel-aksi-cepat" role="group" aria-label="Akses cepat">
+    <div class="logoDinas">
+      <img id="logoDinas" src="assets/images/logoDinas.png" alt="Logo Dinas Kebudayaan">
+    </div>
+
+    <p class="judul-bilah">SENI BUDAYA SLEMAN SEMBADA</p>
+
+    <div class="grup-aksi-kanan">
+      <a class="tautan-login-kelompok-kesenian" href="sanggar-login.html">Login Kelompok Kesenian</a>
+
+      <div class="kontrol-audio">
+        <button id="tombolAudio" type="button" aria-label="Nyalakan musik" title="Nyalakan musik">
+          ♫
+        </button>
+      </div>
+    </div>
+  </div>
+
+<!-- Efek suara untuk interaksi tombol dan pemilihan peta. -->
+<audio id="soundKlik" src="assets/audio/klik-tombol.mp3" preload="auto"></audio>
+<audio id="soundPeta" src="assets/audio/klik-peta.mp3" preload="auto"></audio>
+</body>
+</html>

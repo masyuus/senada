@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Login dan pendaftaran akun kelompok kesenian SENADA.">
+  <title>Login Kelompok Kesenian | SENADA</title>
+  <link rel="stylesheet" href="css/sanggar-auth.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/sanggar-auth.js" defer></script>
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="back-link" href="index.html">← Kembali ke SENADA</a>
+
+    <!-- Form login dan pendaftaran berbagi halaman; tab memilih form yang aktif. -->
+    <section class="auth-card" aria-labelledby="judulHalaman">
+      <a class="brand" href="index.html" aria-label="SENADA, kembali ke halaman utama">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span><strong>SENADA</strong><small>Portal Kelompok Kesenian</small></span>
+      </a>
+
+      <div id="authForms">
+        <div class="form-heading">
+          <p class="eyebrow">RUANG ADMIN KELOMPOK KESENIAN</p>
+          <h1 id="judulHalaman">Login Kelompok Kesenian</h1>
+          <p id="keteranganForm">Masuk untuk memantau akun dan pengajuan kelompok kesenian Anda.</p>
+        </div>
+
+        <div class="form-tabs" role="group" aria-label="Pilih login atau pendaftaran">
+          <button type="button" id="tabLogin" class="form-tab active" aria-pressed="true">Login</button>
+          <button type="button" id="tabDaftar" class="form-tab" aria-pressed="false">Daftar akun</button>
+        </div>
+
+        <!-- Login memakai email, NIK, atau username dengan password akun. -->
+        <form id="formLogin">
+          <label for="identifierLogin">Email, NIK, atau username</label>
+          <input id="identifierLogin" name="identifier" type="text" autocomplete="username" required>
+
+          <label for="passwordLogin">Password</label>
+          <div class="password-field">
+            <input id="passwordLogin" name="password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" aria-label="Lihat password" aria-controls="passwordLogin" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path class="eye-slash" d="m3 3 18 18"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button class="submit-button" type="submit">Login</button>
+          <button id="lupaPassword" class="forgot-password" type="button">Lupa password?</button>
+        </form>
+
+        <!-- Data pendaftaran disimpan sebagai pengajuan agar dapat langsung ditinjau Dinas. -->
+        <form id="formDaftar" hidden>
+          <label for="namaKelompokKesenian">Nama kelompok kesenian</label>
+          <input id="namaKelompokKesenian" name="kelompokKesenian" type="text" maxlength="160" autocomplete="organization" required>
+
+          <label for="nikDaftar">Nomor Induk Kebudayaan (NIK)</label>
+          <input id="nikDaftar" name="nik" type="text" inputmode="text" pattern="[0-9]+([.][0-9]+)+" maxlength="50" autocomplete="off" required>
+          <small class="field-hint">Masukkan NIK Kebudayaan sesuai format, misalnya 2.0712101.2024.756.</small>
+
+          <label for="usernameDaftar">Username</label>
+          <input id="usernameDaftar" name="username" type="text" minlength="3" maxlength="30" pattern="[A-Za-z][A-Za-z0-9._-]{2,29}" autocomplete="username" required>
+          <small class="field-hint">3–30 karakter, diawali huruf; dapat memakai angka, titik, garis bawah, atau tanda hubung.</small>
+
+          <label for="kapanewon">Kapanewon</label>
+          <select id="kapanewon" name="kapanewon" required>
+            <option value="">Pilih kapanewon</option>
+            <option>Berbah</option>
+            <option>Cangkringan</option>
+            <option>Depok</option>
+            <option>Gamping</option>
+            <option>Godean</option>
+            <option>Kalasan</option>
+            <option>Minggir</option>
+            <option>Mlati</option>
+            <option>Moyudan</option>
+            <option>Ngaglik</option>
+            <option>Ngemplak</option>
+            <option>Pakem</option>
+            <option>Prambanan</option>
+            <option>Seyegan</option>
+            <option>Sleman</option>
+            <option>Tempel</option>
+            <option>Turi</option>
+          </select>
+
+          <label for="jenisKesenian">Jenis kesenian</label>
+          <input id="jenisKesenian" name="jenisKesenian" type="text" maxlength="160">
+
+          <label for="deskripsiDaftar">Deskripsi kelompok kesenian</label>
+          <textarea id="deskripsiDaftar" name="deskripsi" rows="4" maxlength="3000"></textarea>
+
+          <label for="alamatDaftar">Alamat kelompok kesenian</label>
+          <textarea id="alamatDaftar" name="alamat" rows="3" maxlength="500"></textarea>
+
+          <label for="nomorWADaftar">Nomor HP / WhatsApp</label>
+          <input id="nomorWADaftar" name="nomorWa" type="tel" inputmode="tel" maxlength="30" autocomplete="tel">
+
+          <label for="fotoDaftar">Foto kelompok kesenian (opsional)</label>
+          <input id="fotoDaftar" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+          <small class="field-hint">Pilih JPG, PNG, atau WebP hingga 5 MB. Jika email perlu diverifikasi, unggah foto setelah login melalui Edit profil.</small>
+
+          <label for="emailDaftar">Email</label>
+          <input id="emailDaftar" name="email" type="email" autocomplete="email" required>
+
+          <label for="passwordDaftar">Password</label>
+          <div class="password-field">
+            <input id="passwordDaftar" name="password" type="password" minlength="8" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" aria-label="Lihat password" aria-controls="passwordDaftar" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path class="eye-slash" d="m3 3 18 18"></path>
+              </svg>
+            </button>
+          </div>
+          <small class="field-hint">Gunakan minimal 8 karakter.</small>
+
+          <label for="konfirmasiPassword">Ulangi password</label>
+          <div class="password-field">
+            <input id="konfirmasiPassword" name="konfirmasiPassword" type="password" minlength="8" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" aria-label="Lihat password" aria-controls="konfirmasiPassword" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path class="eye-slash" d="m3 3 18 18"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button class="submit-button" type="submit">Daftar kelompok kesenian</button>
+          <p class="approval-note">Email digunakan untuk verifikasi dan pemulihan akun. Profil serta data kelompok kesenian akan ditinjau Dinas sebelum ditampilkan kepada publik.</p>
+        </form>
+
+        <!-- Form ini hanya dibuka setelah tautan reset Supabase mengembalikan pengguna. -->
+        <form id="formResetPassword" hidden>
+          <label for="passwordBaru">Password baru</label>
+          <div class="password-field">
+            <input id="passwordBaru" name="passwordBaru" type="password" minlength="8" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" aria-label="Lihat password" aria-controls="passwordBaru" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path class="eye-slash" d="m3 3 18 18"></path>
+              </svg>
+            </button>
+          </div>
+          <small class="field-hint">Gunakan minimal 8 karakter.</small>
+
+          <label for="konfirmasiPasswordBaru">Ulangi password baru</label>
+          <div class="password-field">
+            <input id="konfirmasiPasswordBaru" name="konfirmasiPasswordBaru" type="password" minlength="8" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" aria-label="Lihat password" aria-controls="konfirmasiPasswordBaru" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <path class="eye-slash" d="m3 3 18 18"></path>
+              </svg>
+            </button>
+          </div>
+
+          <button class="submit-button" type="submit">Simpan password baru</button>
+        </form>
+      </div>
+
+      <!-- Dashboard akun dimuat setelah kelompok kesenian berhasil login. -->
+      <section id="panelAkun" class="account-panel" aria-labelledby="judulAkun" hidden>
+        <header class="account-topbar">
+          <a class="brand" href="index.html" aria-label="SENADA, kembali ke halaman utama">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span><strong>SENADA</strong><small>Dashboard Kelompok Kesenian</small></span>
+          </a>
+          <div class="account-session">
+            <span id="emailAkun" class="account-email"></span>
+            <button id="tombolEditProfil" class="primary-pill-button edit-profile-button" type="button" hidden>
+              ✏️ Edit Profil
+            </button>
+            <button id="tombolKeluar" class="secondary-button logout-button" type="button">Keluar</button>
+          </div>
+        </header>
+
+        <h1 id="judulAkun" class="sr-only">Dashboard Kelompok Kesenian</h1>
+
+        <section class="status-card" aria-label="Status pengajuan">
+          <div class="status-card-heading">
+            <div>
+              <span>STATUS PENGAJUAN & PUBLIKASI</span>
+              <strong id="statusPengajuan">Memuat...</strong>
+            </div>
+            <span class="status-card-mark" aria-hidden="true">…</span>
+          </div>
+          <p id="detailPengajuan" aria-live="polite"></p>
+          <p id="catatanDinas" class="dinas-note" hidden></p>
+        </section>
+
+        <!-- MODE PRATINJAU PROFIL (Tampilan sama persis dengan Profil Fullscreen Publik) -->
+        <section id="profilRingkasan" class="profile-overview-fullscreen" aria-labelledby="profilNama">
+          <div id="profilHeroBanner" class="profil-hero-banner">
+            <div class="profil-hero-pattern" aria-hidden="true"></div>
+            <div class="profil-identitas-wrapper">
+              <div id="fotoProfilWrap" class="profil-foto-ring">
+                <img id="fotoProfil" src="assets/images/budaya-default.jpg" alt="Foto profil kelompok kesenian" loading="lazy">
+              </div>
+              <div class="profil-identitas-teks">
+                <div class="profil-badges">
+                  <span id="profilJenis" class="badge-kategori">-</span>
+                  <span id="profilKapanewon" class="badge-kapanewon">-</span>
+                </div>
+                <h2 id="profilNama">Nama Kelompok Kesenian</h2>
+                <p id="profilAlamat" class="profil-alamat">📍 Alamat belum dicantumkan</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="profil-social-bar" role="group" aria-label="Media Sosial dan Kontak">
+            <a id="profilWhatsAppLink" class="btn-sosmed btn-sosmed-wa" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              💬 WhatsApp
+            </a>
+            <a id="profilIGLink" class="btn-sosmed btn-sosmed-ig" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              📸 Instagram
+            </a>
+            <a id="profilYTLink" class="btn-sosmed btn-sosmed-yt" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              ▶️ YouTube
+            </a>
+            <a id="profilTikTokLink" class="btn-sosmed btn-sosmed-tiktok" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              🎵 TikTok
+            </a>
+            <a id="profilGMapsLink" class="btn-sosmed btn-sosmed-gmaps" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              📍 Google Maps
+            </a>
+            <span id="profilSosmedKosong" class="sosmed-empty-hint" hidden>Belum ada tautan media sosial yang ditambahkan.</span>
+          </div>
+
+          <div class="profil-grid-layout">
+            <div class="profil-kolom-utama">
+              <article class="kartu-profil-konten">
+                <h3>📜 Deskripsi &amp; Sejarah</h3>
+                <p id="profilDeskripsi" class="teks-deskripsi-fullscreen">Deskripsi belum tersedia.</p>
+              </article>
+
+              <article class="kartu-profil-konten">
+                <h3>🎬 Video Dokumentasi</h3>
+                <div id="wrapProfilVideo" class="video-container" hidden>
+                  <iframe id="profilVideoIframe" src="" title="Video Dokumentasi YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p id="profilVideoKosong" class="empty-section-hint">Belum ada video dokumentasi YouTube.</p>
+              </article>
+
+              <article class="kartu-profil-konten">
+                <h3>📸 Galeri Foto &amp; Video (<span id="profilGaleri">0 media</span>)</h3>
+                <div id="profilGaleriGrid" class="galeri-grid"></div>
+                <p id="profilGaleriKosong" class="empty-section-hint">Belum ada foto atau video dokumentasi di galeri.</p>
+              </article>
+            </div>
+
+            <aside class="profil-kolom-sidebar">
+              <div class="kartu-profil-konten kartu-tarif">
+                <h3>💰 Paket &amp; Tarif Menanggap</h3>
+                <div id="profilTarif" class="konten-tarif-teks">Tarif belum dicantumkan.</div>
+              </div>
+
+              <div class="kartu-profil-konten kartu-jadwal">
+                <h3>⏰ Jadwal Latihan / Kegiatan</h3>
+                <p id="profilJadwal" class="konten-jadwal-teks">Jadwal belum dicantumkan.</p>
+              </div>
+
+              <div class="kartu-profil-konten kartu-narahubung">
+                <h3>📞 Narahubung &amp; Info Akun</h3>
+                <dl class="sidebar-meta-list">
+                  <div><dt>Nomor WhatsApp</dt><dd id="profilWhatsApp">-</dd></div>
+                  <div><dt>NIK Kebudayaan</dt><dd id="profilNik">-</dd></div>
+                  <div><dt>Username</dt><dd id="profilUsername">-</dd></div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- MODE EDIT PROFIL (Layout sama dengan Profil Fullscreen, semua kolom dapat diedit & disimpan) -->
+        <form id="formEditProfil" class="profile-edit-fullscreen" hidden>
+          <div class="edit-sticky-bar">
+            <div>
+              <p class="eyebrow">MODE EDIT PROFIL</p>
+              <h2>Perbarui Profil Kelompok Kesenian</h2>
+            </div>
+            <div class="profile-form-actions">
+              <button id="tombolSimpanProfil" class="submit-button" type="submit">💾 Simpan Perubahan</button>
+              <button id="tombolBatalEdit" class="secondary-button" type="button">Batal</button>
+            </div>
+          </div>
+
+          <div id="editHeroBanner" class="profil-hero-banner edit-hero-banner">
+            <div class="profil-hero-pattern" aria-hidden="true"></div>
+            <div class="edit-hero-grid">
+              <div class="edit-avatar-box">
+                <div class="profil-foto-ring">
+                  <img id="editFotoPreview" src="assets/images/budaya-default.jpg" alt="Pratinjau foto utama">
+                </div>
+                <label class="upload-pill-btn" for="editFoto">📷 Ganti Foto Utama</label>
+                <input id="editFoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <small id="editFotoSaatIni" class="hero-hint" hidden>Foto tersimpan. Pilih baru untuk mengganti.</small>
+                <small class="hero-hint">JPG, PNG, WebP (maks. 5 MB)</small>
+              </div>
+
+              <div class="edit-hero-fields">
+                <div class="edit-field-row">
+                  <div>
+                    <label for="editJenisKesenian">Jenis kesenian</label>
+                    <input id="editJenisKesenian" type="text" maxlength="160" placeholder="Contoh: Jathilan, Karawitan, Ketoprak">
+                  </div>
+                  <div>
+                    <label for="editKapanewon">Kapanewon</label>
+                    <select id="editKapanewon" required>
+                      <option value="">Pilih kapanewon</option>
+                      <option>Berbah</option><option>Cangkringan</option><option>Depok</option>
+                      <option>Gamping</option><option>Godean</option><option>Kalasan</option>
+                      <option>Minggir</option><option>Mlati</option><option>Moyudan</option>
+                      <option>Ngaglik</option><option>Ngemplak</option><option>Pakem</option>
+                      <option>Prambanan</option><option>Seyegan</option><option>Sleman</option>
+                      <option>Tempel</option><option>Turi</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label for="editNamaKelompokKesenian">Nama kelompok kesenian</label>
+                <input id="editNamaKelompokKesenian" type="text" maxlength="160" required>
+
+                <label for="editAlamat">Alamat sekretariat / sanggar</label>
+                <textarea id="editAlamat" rows="2" maxlength="500" placeholder="Alamat lengkap dusun, kalurahan, kapanewon"></textarea>
+
+                <div class="edit-banner-control">
+                  <label for="editBanner">Banner belakang foto profil</label>
+                  <input id="editBanner" type="file" accept="image/jpeg,image/png,image/webp">
+                  <small class="hero-hint">JPG, PNG, WebP (maks. 5 MB)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="kartu-profil-konten edit-social-card">
+            <h3>🌐 Tautan Media Sosial &amp; Lokasi</h3>
+            <div class="edit-social-grid">
+              <div>
+                <label for="editNomorWA">💬 Nomor WhatsApp</label>
+                <input id="editNomorWA" type="tel" inputmode="tel" maxlength="30" placeholder="081234567890">
+              </div>
+              <div>
+                <label for="editLinkIG">📸 Link Instagram</label>
+                <input id="editLinkIG" type="url" placeholder="https://instagram.com/nama_akun">
+              </div>
+              <div>
+                <label for="editLinkYT">▶️ Link YouTube Channel</label>
+                <input id="editLinkYT" type="url" placeholder="https://youtube.com/@nama_channel">
+              </div>
+              <div>
+                <label for="editLinkTikTok">🎵 Link TikTok</label>
+                <input id="editLinkTikTok" type="url" placeholder="https://tiktok.com/@nama_akun">
+              </div>
+              <div class="edit-social-wide">
+                <label for="editLinkGMaps">📍 Link Google Maps (Lokasi Sanggar / Latihan)</label>
+                <input id="editLinkGMaps" type="url" placeholder="https://maps.app.goo.gl/... atau https://goo.gl/maps/...">
+              </div>
+            </div>
+          </div>
+
+          <div class="profil-grid-layout">
+            <div class="profil-kolom-utama">
+              <article class="kartu-profil-konten">
+                <h3>📜 Deskripsi &amp; Sejarah</h3>
+                <label for="editDeskripsi" class="sr-only">Deskripsi</label>
+                <textarea id="editDeskripsi" rows="6" maxlength="3000" placeholder="Ceritakan sejarah berdiri, ciri khas, dan aktivitas kelompok kesenian Anda..."></textarea>
+              </article>
+
+              <article class="kartu-profil-konten">
+                <h3>🎬 Video Dokumentasi YouTube</h3>
+                <label for="editVideoUrl">Link video YouTube</label>
+                <input id="editVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/...">
+                <small class="field-hint">Tempel tautan video YouTube pementasan atau profil sanggar Anda.</small>
+              </article>
+
+              <article class="kartu-profil-konten">
+                <h3>📸 Media Profil (maks. 20 item)</h3>
+                <div id="editGaleriPreviewGrid" class="galeri-grid edit-galeri-grid"></div>
+                <label for="editGaleriFoto" class="upload-gallery-label">➕ Tambah foto atau video (bisa pilih beberapa sekaligus)</label>
+                <input id="editGaleriFoto" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple>
+                <small id="statusGaleriFotoSaatIni" class="field-hint">Foto maks. 5 MB. Video MP4/WebM maks. 20 MB dan 30 detik; kompres manual jika terlalu besar. Rasio foto 9:16, 4:5, 1:1; video 9:16 atau 16:9.</small>
+              </article>
+            </div>
+
+            <aside class="profil-kolom-sidebar">
+              <div class="kartu-profil-konten kartu-tarif">
+                <h3>💰 Paket &amp; Tarif Menanggap</h3>
+                <label for="editTarifPaket" class="sr-only">Paket &amp; tarif tanggapan</label>
+                <textarea id="editTarifPaket" rows="5" maxlength="1500" placeholder="Contoh:&#10;• Paket Standar (1 Jam Pentas): Rp 1.500.000&#10;• Paket Lengkap (Upacara Adat): Rp 4.000.000&#10;(Harga dapat dinegosiasikan)"></textarea>
+              </div>
+
+              <div class="kartu-profil-konten kartu-jadwal">
+                <h3>⏰ Jadwal Latihan / Kegiatan</h3>
+                <label for="editJadwalLatihan" class="sr-only">Jadwal kegiatan / latihan</label>
+                <textarea id="editJadwalLatihan" rows="4" maxlength="1000" placeholder="Contoh: Setiap Sabtu &amp; Minggu pukul 15.00 - 17.30 WIB di Sanggar"></textarea>
+              </div>
+            </aside>
+          </div>
+        </form>
+      </section>
+
+      <p id="pesanAuth" class="form-message" role="status" aria-live="polite"></p>
+      <p class="security-note">Password dikelola oleh Supabase Auth dan tidak disimpan di profil kelompok kesenian. NIK Kebudayaan digunakan untuk verifikasi dan login.</p>
+    </section>
+  </main>
+</body>
+</html>
