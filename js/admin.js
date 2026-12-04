@@ -556,7 +556,7 @@ function renderFormAkunKelompok(item = null) {
     { key: "email", label: "Email akun", type: "email", required: true, autocomplete: "email" },
     { key: "password", label: isEditing ? "Password baru (opsional)" : "Password awal", type: "password", required: !isEditing, autocomplete: "new-password", minlength: 8 },
     { key: "kelompok_kesenian", label: "Nama kelompok kesenian", required: true },
-    { key: "nik", label: "NIK Kebudayaan", required: true, inputmode: "numeric", maxlength: 50, pattern: "[0-9]+(\\.[0-9]+)+", hint: "Isi angka dan titik, contoh: 12.34.56 (maksimal 50 karakter)." },
+    { key: "nik", label: "NIK Kebudayaan", required: true, inputmode: "numeric", maxlength: 50, hint: "Isi angka dan titik, contoh: 12.34.56 (maksimal 50 karakter)." },
     { key: "username", label: "Username", required: true },
     { key: "kapanewon", label: "Kapanewon", required: true, select: true },
     { key: "jenis_kesenian", label: "Jenis kesenian" },
