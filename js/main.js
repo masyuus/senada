@@ -1111,6 +1111,7 @@
       { el: profilFullscreenYT, url: kelompok.link_youtube },
       { el: profilFullscreenTikTok, url: kelompok.link_tiktok },
       { el: profilFullscreenGMaps, url: kelompok.link_gmaps },
+      { el: profilFullscreenFB, url: kelompok.link_facebook },
     ];
     links.forEach(({ el, url }) => {
       if (el) {
