@@ -930,6 +930,7 @@ document.querySelector("#tombolEditProfil").addEventListener("click", async (eve
     document.querySelector("#editLinkYT").value = dataPengajuanAktif?.link_youtube || "";
     document.querySelector("#editLinkTikTok").value = dataPengajuanAktif?.link_tiktok || "";
     document.querySelector("#editLinkGMaps").value = dataPengajuanAktif?.link_gmaps || "";
+    document.querySelector("#editLinkFB").value = dataPengajuanAktif?.link_facebook || "";
     document.querySelector("#editGaleriFoto").value = "";
 
     galeriDraftSaatIni = parseGaleriArray(dataPengajuanAktif?.galeri_foto)
@@ -1035,6 +1036,7 @@ document.querySelector("#formEditProfil").addEventListener("submit", (event) => 
         link_youtube: document.querySelector("#editLinkYT").value.trim(),
         link_tiktok: document.querySelector("#editLinkTikTok").value.trim(),
         link_gmaps: document.querySelector("#editLinkGMaps").value.trim(),
+        link_facebook: document.querySelector("#editLinkFB").value.trim(),
       });
     } catch (error) {
       let cleanupWarning = "";
