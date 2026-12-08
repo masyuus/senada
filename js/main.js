@@ -97,12 +97,12 @@
   const profilFullscreenJenis = document.getElementById("profilFullscreenJenis");
   const profilFullscreenKapanewon = document.getElementById("profilFullscreenKapanewon");
   const profilFullscreenAlamat = document.getElementById("profilFullscreenAlamat");
-  const profilFullscreenFB = document.getElementById("profilFullscreenFB");
   const profilFullscreenWA = document.getElementById("profilFullscreenWA");
   const profilFullscreenIG = document.getElementById("profilFullscreenIG");
   const profilFullscreenYT = document.getElementById("profilFullscreenYT");
   const profilFullscreenTikTok = document.getElementById("profilFullscreenTikTok");
   const profilFullscreenGMaps = document.getElementById("profilFullscreenGMaps");
+  const profilFullscreenFB = document.getElementById("profilFullscreenFB");
   const profilFullscreenDeskripsi = document.getElementById("profilFullscreenDeskripsi");
   const wrapVideoFullscreen = document.getElementById("wrapVideoFullscreen");
   const profilFullscreenVideo = document.getElementById("profilFullscreenVideo");
