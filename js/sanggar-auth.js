@@ -213,7 +213,7 @@ async function tampilkanStatus(user) {
 
   const { data, error } = await supabaseClient
     .from("kelompok_kesenian_pengajuan")
-    .select("kelompok_kesenian, nik, username, kapanewon, jenis_kesenian, deskripsi, alamat, no_whatsapp, foto_url, banner_url, status, catatan_dinas, jadwal_latihan, tarif_paket, video_url, galeri_foto, link_instagram, link_youtube, link_tiktok, link_gmaps")
+    .select("kelompok_kesenian, nik, username, kapanewon, jenis_kesenian, deskripsi, alamat, no_whatsapp, foto_url, banner_url, status, catatan_dinas, jadwal_latihan, tarif_paket, video_url, galeri_foto, link_instagram, link_youtube, link_tiktok, link_gmaps, link_facebook")
     .eq("id", user.id)
     .maybeSingle();
 
