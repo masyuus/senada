@@ -554,17 +554,22 @@ function renderFormAkunKelompok(item = null) {
   form.id = "formAkunKelompok";
   const isEditing = Boolean(item);
   const fields = [
-    { key: "email", label: "Email akun", type: "email", required: true, autocomplete: "email" },
-    { key: "password", label: isEditing ? "Password baru (opsional)" : "Password awal", type: "password", required: !isEditing, autocomplete: "new-password", minlength: 8 },
-    { key: "kelompok_kesenian", label: "Nama kelompok kesenian", required: true },
-    { key: "nik", label: "NIK Kebudayaan", required: true, inputmode: "numeric", maxlength: 50, hint: "Isi angka dan titik, contoh: 12.34.56 (maksimal 50 karakter)." },
-    { key: "username", label: "Username", required: true },
-    { key: "kapanewon", label: "Kapanewon", required: true, select: true },
-    { key: "jenis_kesenian", label: "Jenis kesenian" },
-    { key: "no_whatsapp", label: "Nomor HP / WhatsApp", type: "tel", inputmode: "numeric", maxlength: 15, pattern: "62[0-9]{8,13}", hint: "Gunakan format 62xxxxxxxxxx, tanpa tanda + atau angka 0 di depan." },
-    { key: "alamat", label: "Alamat" },
-    { key: "deskripsi", label: "Deskripsi", multiline: true },
-  ];
+      { key: "email", label: "Email akun", type: "email", required: true, autocomplete: "email" },
+      { key: "password", label: isEditing ? "Password baru (opsional)" : "Password awal", type: "password", required: !isEditing, autocomplete: "new-password", minlength: 8 },
+      { key: "kelompok_kesenian", label: "Nama kelompok kesenian", required: true },
+      { key: "nik", label: "NIK Kebudayaan", required: true, inputmode: "numeric", maxlength: 50, hint: "Isi angka dan titik, contoh: 12.34.56 (maksimal 50 karakter)." },
+      { key: "username", label: "Username", required: true },
+      { key: "kapanewon", label: "Kapanewon", required: true, select: true },
+      { key: "jenis_kesenian", label: "Jenis kesenian" },
+      { key: "no_whatsapp", label: "Nomor HP / WhatsApp", type: "tel", inputmode: "numeric", maxlength: 15, pattern: "62[0-9]{8,13}", hint: "Gunakan format 62xxxxxxxxxx." },
+      { key: "link_facebook", label: "Link Facebook", type: "url" },
+      { key: "link_instagram", label: "Link Instagram", type: "url" },
+      { key: "link_youtube", label: "Link YouTube", type: "url" },
+      { key: "link_tiktok", label: "Link TikTok", type: "url" },
+      { key: "link_gmaps", label: "Link Google Maps", type: "url" },
+      { key: "alamat", label: "Alamat" },
+      { key: "deskripsi", label: "Deskripsi", multiline: true },
+];
 
   const heading = document.createElement("h3");
   heading.textContent = isEditing ? "Edit akun kelompok" : "Buat akun kelompok kesenian";
