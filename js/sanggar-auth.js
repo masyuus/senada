@@ -292,6 +292,7 @@ async function tampilkanStatus(user) {
     { id: "#profilYTLink", url: safeHttpUrl(data.link_youtube) },
     { id: "#profilTikTokLink", url: safeHttpUrl(data.link_tiktok) },
     { id: "#profilGMapsLink", url: safeHttpUrl(data.link_gmaps) },
+    { id: "#profilFacebookLink", url: safeHttpUrl(data.link_facebook) },
   ];
   let adaSosmed = false;
   sosmedLinks.forEach(({ id, url }) => {
