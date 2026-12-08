@@ -549,6 +549,7 @@ async function simpanProfilKelompokKesenian(profil) {
     p_link_youtube: profil.link_youtube || "",
     p_link_tiktok: profil.link_tiktok || "",
     p_link_gmaps: profil.link_gmaps || "",
+    p_link_facebook: profil.link_facebook || "",
     p_banner_url: profil.banner_url || "",
   });
   if (error) {
