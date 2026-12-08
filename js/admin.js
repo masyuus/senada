@@ -77,7 +77,7 @@ const kolomEksporKelompok = [
   { key: "deskripsi", label: "Deskripsi" },
   { key: "alamat", label: "Alamat" },
   { key: "no_whatsapp", label: "Nomor HP / WhatsApp" },
-  { key: "link_facebook", label: "Link Facebook", type: "url" },
+  { key: "link_facebook", label: "Facebook" },
   { key: "jadwal_latihan", label: "Jadwal latihan" },
   { key: "tarif_paket", label: "Tarif paket" },
   { key: "foto_url", label: "URL foto" },
